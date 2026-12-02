@@ -78,6 +78,10 @@ ARM build. `beta` is a universal ARM build with beta naming.
    The APK appears in `TMessagesProj/build/outputs/apk/`. Other variants follow the same pattern:
    `assembleLiteArm64Release`, `assembleFullAfatRelease`, `assembleFullBetaDebug`.
 
+For Firebase push notifications, register `io.github.eqsit.messenger` in your Firebase project
+and put its client configuration in `TMessagesProj/google-services.json`. The app uses
+Telegram's background connection when the Firebase configuration is absent.
+
 A `full` build compiles the plugins SDK from `plugins-pysdk/` and downloads a prebuilt plugin
 analyzer from GitHub; the analyzer is cached in `Tools/temp` for offline builds.
 

@@ -108,7 +108,7 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
                 .setLinkAlias("chat", this)
         )
         items.add(uButton(PreferenceItem.CROWDIN, getString(R.string.Crowdin), R.drawable.msg_translate, "Crowdin", linkAlias = "crowdin"))
-        items.add(uButton(PreferenceItem.SOURCE_CODE, getString(R.string.SourceCode), R.drawable.msg_delete, "GitHub", showDivider = false, linkAlias = "sourceCode"))
+        items.add(uButton(PreferenceItem.SOURCE_CODE, getString(R.string.basedOnExteraGram), R.drawable.msg_delete, "GitHub", showDivider = false, linkAlias = "sourceCode"))
         items.add(UItem.asShadow())
     }
 

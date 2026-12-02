@@ -465,7 +465,7 @@ public class ApplicationLoader extends Application implements Provider {
         if (preferences.contains("pushService")) {
             enabled = preferences.getBoolean("pushService", true);
         } else {
-            enabled = MessagesController.getMainSettings(UserConfig.selectedAccount).getBoolean("keepAliveService", false);
+            enabled = MessagesController.getMainSettings(UserConfig.selectedAccount).getBoolean("keepAliveService", !BuildConfig.HAS_FIREBASE_CONFIG);
         }
         if (enabled) {
             try {
@@ -498,6 +498,9 @@ public class ApplicationLoader extends Application implements Provider {
     private static FirebaseCrashlytics firebaseCrashlytics;
 
     private void initFirebase() {
+        if (!BuildConfig.HAS_FIREBASE_CONFIG) {
+            return;
+        }
         AndroidUtilities.runOnUIThread(() -> {
             firebaseAnalytics = FirebaseAnalytics.getInstance(this);
             firebaseCrashlytics = FirebaseCrashlytics.getInstance();

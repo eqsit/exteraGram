@@ -3103,9 +3103,9 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                             NotificationCenter.getInstance(intentAccount[0]).postNotificationName(NotificationCenter.closeChats);
                                             push_user_id = userId;
                                             String mimeType = cursor.getString(cursor.getColumnIndex(ContactsContract.Data.MIMETYPE));
-                                            if (TextUtils.equals(mimeType, "vnd.android.cursor.item/vnd.org.telegram.messenger.android.call")) {
+                                            if (TextUtils.equals(mimeType, "vnd.android.cursor.item/vnd.io.github.eqsit.messenger.android.call")) {
                                                 audioCallUser = true;
-                                            } else if (TextUtils.equals(mimeType, "vnd.android.cursor.item/vnd.org.telegram.messenger.android.call.video")) {
+                                            } else if (TextUtils.equals(mimeType, "vnd.android.cursor.item/vnd.io.github.eqsit.messenger.android.call.video")) {
                                                 videoCallUser = true;
                                             }
                                         }
@@ -6340,6 +6340,15 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     }
 
     public void checkAppUpdate(boolean force, Browser.Progress progress) {
+        if (!BuildVars.CHECK_UPDATES) {
+            if (progress != null) {
+                progress.end();
+            }
+            if (force) {
+                Browser.openUrl(this, BuildVars.GITHUB_APP_URL);
+            }
+            return;
+        }
         if (!force) {
             long now = System.currentTimeMillis();
             if (Math.abs(now - SharedConfig.lastUpdateCheckTime) < TimeUnit.MINUTES.toMillis(30)

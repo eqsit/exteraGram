@@ -1846,6 +1846,9 @@ public class PushListenerController {
 
         @Override
         public boolean hasServices() {
+            if (!BuildConfig.HAS_FIREBASE_CONFIG) {
+                return false;
+            }
             if (hasServices == null) {
                 try {
                     int resultCode = GoogleApiAvailability.getInstance().isGooglePlayServicesAvailable(ApplicationLoader.applicationContext);

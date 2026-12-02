@@ -12,6 +12,7 @@
 -->
 
 <resources>
+    <string name="basedOnExteraGram">На основе exteraGram</string>
     <string name="exteraAppName" translatable="false">exteraGram</string>
     <string name="Preferences">Настройки exteraGram</string>
 
